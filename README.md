@@ -24,6 +24,7 @@ application server with PHP embedded in the process.
 ## Requirements
 
 - PHP 8.4 - 8.5.
+- Rapira 0.11.x.
 
 ## Installation
 
