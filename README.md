@@ -83,9 +83,13 @@ Create a `rapira.toml` next to it:
 listen = "127.0.0.1:8000"
 
 [http.pool]
+workers = 1
 entrypoint = "worker.php"
 mode = "worker"
 ```
+
+This example uses one worker because the Linux build of Rapira 0.11.0 bundles PHP 8.5.13.
+With OPcache enabled, multiple workers on PHP 8.5 require PHP 8.5.14 or later.
 
 Then start the server:
 
