@@ -10,9 +10,9 @@ use Rapira\Sdk\Testing\Testo\RunRapiraPlugin;
 $projectRoot = __DIR__;
 $isWindows = \DIRECTORY_SEPARATOR === '\\';
 $appDirectory = $projectRoot . '/tests/Acceptance/App';
-// The rapira binary (and its bundled `libphp`) is fetched by dload into `runtime/bin`; the plugin
-// downloads it on demand when this path is missing.
-$rapiraBinary = $projectRoot . '/runtime/bin/rapira' . ($isWindows ? '.exe' : '');
+// Keep bundled PHP libraries and binaries from different Rapira releases separate.
+$rapiraVersion = '0.11';
+$rapiraBinary = $projectRoot . "/runtime/bin/$rapiraVersion/rapira" . ($isWindows ? '.exe' : '');
 
 return new ApplicationConfig(
     src: ['src'],
@@ -25,6 +25,7 @@ return new ApplicationConfig(
             plugins: SuitePlugins::with(
                 new RunRapiraPlugin(
                     binary: $rapiraBinary,
+                    version: "^$rapiraVersion",
                     workingDirectory: $appDirectory,
                 ),
             ),

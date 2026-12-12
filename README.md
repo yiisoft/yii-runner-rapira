@@ -24,13 +24,14 @@ application server with PHP embedded in the process.
 ## Requirements
 
 - PHP 8.4 - 8.5.
+- Rapira 0.11.x.
 
 ## Installation
 
 The package could be installed with [Composer](https://getcomposer.org):
 
 ```shell
-composer require yiisoft/yii-runner-rapira:@dev rapira/contract:@dev
+composer require yiisoft/yii-runner-rapira:@dev
 ```
 
 ## General usage
@@ -82,9 +83,13 @@ Create a `rapira.toml` next to it:
 listen = "127.0.0.1:8000"
 
 [http.pool]
+workers = 1
 entrypoint = "worker.php"
 mode = "worker"
 ```
+
+This example uses one worker because the Linux build of Rapira 0.11.0 bundles PHP 8.5.13.
+With OPcache enabled, multiple workers on PHP 8.5 require PHP 8.5.14 or later.
 
 Then start the server:
 
@@ -99,16 +104,15 @@ See the [Rapira documentation](https://rapira.rs/) for the full list of configur
 Rapira runs the entry script in one of three modes, chosen by `mode` in the `[http.pool]` section. The runner
 detects the mode at startup and serves accordingly, so the same `worker.php` works in every one of them:
 
-- `classic` — one process per request, the way PHP-FPM works. Handy for debugging: nothing survives between
-  requests.
-- `worker` — a long-lived process serving requests one after another through the SAPI superglobals.
-- `dispatcher` — a long-lived process taking requests from the Rapira dispatcher and writing responses back
-  through it, without the SAPI in between.
+- `classic` — Rapira runs the entry script once per request.
+- `worker` — a long-lived worker serves requests one at a time through the SAPI superglobals.
+- `dispatcher` — a long-lived worker receives requests from the Rapira dispatcher and writes responses
+  back through it, bypassing the SAPI.
 
-In `worker` and `dispatcher` modes the process outlives the request, so stateful services must be reset
+In `worker` and `dispatcher` modes the application outlives the request, so stateful services must be reset
 between requests. For resetters configuration, see
 [Yii DI `StateResetter` documentation](https://github.com/yiisoft/di#resetting-services-state). To recycle
-a process after a number of handled requests, set `max_requests` in the `[http.pool]` section of `rapira.toml`.
+a worker after a number of requests, set `max_requests` in the `[http.pool]` section of `rapira.toml`.
 
 ### Configuration
 

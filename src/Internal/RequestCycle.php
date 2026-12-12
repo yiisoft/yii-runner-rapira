@@ -66,7 +66,7 @@ final class RequestCycle
 
     /**
      * Per-request teardown: fire `afterEmit`, reset stateful services and collect cyclic garbage, so
-     * nothing leaks into the next request served by the same long-lived process.
+     * nothing leaks into the next request served by the same worker.
      */
     public function finish(ResponseInterface $response): void
     {
