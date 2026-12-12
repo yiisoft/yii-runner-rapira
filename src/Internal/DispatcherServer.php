@@ -17,7 +17,7 @@ use Yiisoft\Yii\Runner\Rapira\ExchangeEmitter;
  * Serves {@see Mode::Dispatcher}: takes {@see Exchange} units from the HTTP dispatcher and writes each
  * response back through its exchange.
  *
- * One unit at a time, on a blocking `receive()`. The application's services live for the whole process
+ * One unit at a time, on a blocking `receive()`. The application's services live for the lifetime of the worker
  * and are reset between requests, so two requests in flight at once would share them.
  *
  * @internal

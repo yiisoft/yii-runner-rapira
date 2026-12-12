@@ -46,7 +46,7 @@ ignore_user_abort(true);
 /**
  * `RapiraApplicationRunner` runs the Yii HTTP application under Rapira.
  *
- * The mode is a property of how the host launched the process, not of the entry script: the same
+ * The mode is a property of how the host launched the worker, not of the entry script: the same
  * artifact serves every {@see Mode}. The runner detects the mode at startup and drives the matching
  * server, so user code never chooses between them. {@see Mode::Classic} and {@see Mode::Worker} share
  * the SAPI transport ({@see SapiServer}); {@see Mode::Dispatcher} answers through exchanges
@@ -215,8 +215,8 @@ final class RapiraApplicationRunner extends ApplicationRunner
     }
 
     /**
-     * The mode the process runs in. Outside a Rapira runtime — the CLI, tests — the function is absent
-     * and the process behaves as {@see Mode::Classic}: one request handled once.
+     * The mode the worker runs in. Outside a Rapira runtime — the CLI, tests — the function is absent
+     * and the runner behaves as {@see Mode::Classic}: one request handled once.
      */
     private function detectMode(): Mode
     {
